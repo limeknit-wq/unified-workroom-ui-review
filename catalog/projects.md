@@ -18,10 +18,6 @@
       "next": [
         "예약 가능 시간대를 목록에서 더 쉽게 구분해요."
       ],
-      "files": [
-        "library-wireframe.fig",
-        "예약화면-검토.md"
-      ],
       "sessionCode": "S-001",
       "originalNote": "가상 인수인계이며 실제 파일은 연결돼 있지 않아요."
     }
