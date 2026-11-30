@@ -1,0 +1,23 @@
+{
+  "name": "unified-workroom-ui-review",
+  "version": "1.0.0",
+  "description": "통합 작업실 UI 검토용 가상 데이터 데모",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1",
+    "vite": "8.4.0"
+  },
+  "private": true
+}

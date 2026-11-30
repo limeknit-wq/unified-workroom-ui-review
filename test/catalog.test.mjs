@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {parseCatalog,findByCode,workLocations,skillLocations} from '../src/model.mjs';
+const data=Object.fromEntries(['projects','sessions','skills'].map(k=>[k,readFileSync(new URL('../catalog/'+k+'.md',import.meta.url),'utf8')]));
+const rows=parseCatalog(data);
+test('all records are demo fixtures',()=>{assert.ok(rows.length>=15);assert.ok(rows.every(r=>r.id.startsWith('demo-')));});
+test('lookup and all four session locations',()=>{assert.equal(findByCode(rows,'s1').projectId,'demo-projects-1');assert.ok(workLocations(rows).every(l=>l.projects.some(p=>p.rows.length)));});
+test('skill locations and unknown placement',()=>{const s=skillLocations(rows);assert.ok(s.locations.every(l=>l.rows.length));assert.equal(s.unverified.length,1);});
+test('entry point does not fetch a live catalog',()=>{const src=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');assert.doesNotMatch(src,/\bfetch\s*\(|https?:\/\//);});

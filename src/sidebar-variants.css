@@ -1,0 +1,82 @@
+/* A (Zed) is the default. B (AFFiNE) remains available in comparison previews. */
+html[data-sidebar] aside {
+  background:var(--panel); border-color:var(--panel-rule); padding-inline:var(--panel-inset);
+  --muted:var(--panel-muted);
+}
+html[data-sidebar] :is(.rail-head,.tabs,.rail-foot) {border-color:var(--panel-rule)}
+html[data-sidebar] .brand-mark {color:var(--panel-muted)}
+html[data-sidebar] :is(.grouphead,.nav-row,.subname,.location-head):hover {background:var(--panel-hover)}
+html[data-sidebar] .location :is(.grouphead,.nav-row).selected {
+  color:var(--ink); background:var(--panel-selection); box-shadow:inset 2px 0 var(--lane,var(--accent));
+}
+html[data-sidebar] .location :is(.groupname,.nav-row) svg {color:var(--panel-muted)}
+html[data-sidebar] :is(.location-body,.location .nested) {border:0}
+html[data-sidebar] .location-head strong {font-weight:680}
+html[data-sidebar] .groupname>small {display:none}
+html[data-sidebar] .groupname:has(.row-code) .row-code,html[data-sidebar] .nav-row .row-code {margin-left:auto}
+html[data-sidebar] .row-code {color:var(--panel-muted); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0}
+html[data-sidebar] .groupname>span {min-width:0}
+html[data-sidebar] .nav-identity {gap:0}
+html[data-sidebar] .nav-tool {color:var(--panel-muted)}
+html[data-sidebar] .rail-foot i {display:none}
+
+/* Zed-inspired: a dense tool panel, restrained controls and a branch guide. */
+html[data-sidebar="zed"] {
+  --panel:#f3f5f8; --panel-rule:#dce1e8; --panel-muted:#536173; --panel-hover:#e9edf3;
+  --panel-selection:#e3e9f0; --panel-inset:9px;
+}
+html[data-sidebar="zed"] .workspace:not(.rail-hidden) {grid-template-columns:294px minmax(0,1fr)}
+html[data-sidebar="zed"] .rail-head {height:36px; margin-inline:-9px; padding-inline:13px 9px; border-bottom:1px solid var(--panel-rule)}
+html[data-sidebar="zed"] .brand {font-size:14px; gap:7px}
+html[data-sidebar="zed"] .search {height:31px; margin:8px 3px 5px; padding-inline:7px; border:1px solid var(--panel-rule); border-radius:4px; background:#fafbfd}
+html[data-sidebar="zed"] .tabs {padding:0 3px; gap:12px}
+html[data-sidebar="zed"] .tabs button {padding:6px 2px 5px; border-bottom:2px solid transparent; border-radius:0; font-size:12px}
+html[data-sidebar="zed"] .tabs button[aria-pressed=true] {background:none; color:#263c55; border-bottom-color:#59728c}
+html[data-sidebar="zed"] .rail-list {padding-top:11px}
+html[data-sidebar="zed"] .section-caption {padding:0 7px 5px; font-size:11px}
+html[data-sidebar="zed"] .location+.location {margin-top:4px}
+html[data-sidebar="zed"] .location-head {min-height:30px; gap:5px; border-radius:3px}
+html[data-sidebar="zed"] .location-head small {display:none}
+html[data-sidebar="zed"] .location-body {margin:0; padding-left:9px}
+html[data-sidebar="zed"] .grouphead,html[data-sidebar="zed"] .nav-row,html[data-sidebar="zed"] .subname {border-radius:3px}
+html[data-sidebar="zed"] .groupname {min-height:29px; padding-block:4px; font-size:13px; gap:6px}
+html[data-sidebar="zed"] .disclosure {width:21px}
+html[data-sidebar="zed"] .location .nested {margin:1px 0 4px 10px; padding-left:7px; border-left:1px solid var(--panel-rule)}
+html[data-sidebar="zed"] .subname {min-height:25px}
+html[data-sidebar="zed"] .nav-row {min-height:33px; padding:3px 7px; font-size:13px}
+html[data-sidebar="zed"] .nav-row>svg {width:13px; height:13px}
+html[data-sidebar="zed"] .nav-tool {font-size:10px}
+
+/* AFFiNE-inspired: a quiet document rail, with room between groups. */
+html[data-sidebar="affine"] {
+  --panel:#f9f8f5; --panel-rule:#e9e5dd; --panel-muted:#645f54; --panel-hover:#f0ede7;
+  --panel-selection:#ede9e1; --panel-inset:15px;
+}
+html[data-sidebar="affine"] .workspace:not(.rail-hidden) {grid-template-columns:316px minmax(0,1fr)}
+html[data-sidebar="affine"] .rail-head {height:43px; padding-left:3px}
+html[data-sidebar="affine"] .brand {font-size:16px; gap:8px; letter-spacing:-.035em}
+html[data-sidebar="affine"] .search {height:35px; margin:6px 0 6px; background:transparent; border-color:transparent; padding-inline:5px}
+html[data-sidebar="affine"] .search:hover {background:var(--panel-hover)}
+html[data-sidebar="affine"] .search kbd {border-color:var(--panel-rule)}
+html[data-sidebar="affine"] .tabs {padding:0 0 8px; gap:6px}
+html[data-sidebar="affine"] .tabs button {padding:5px 8px; border-radius:5px}
+html[data-sidebar="affine"] .tabs button[aria-pressed=true] {background:var(--panel-hover); color:#413b31}
+html[data-sidebar="affine"] .rail-list {padding-top:16px}
+html[data-sidebar="affine"] .section-caption {padding:0 6px 7px; font-size:11px}
+html[data-sidebar="affine"] .location+.location {margin-top:9px}
+html[data-sidebar="affine"] .location-head {min-height:34px; font-size:13px; padding-inline:5px 8px; gap:7px}
+html[data-sidebar="affine"] .location-body {margin:1px 0 0; padding-left:6px}
+html[data-sidebar="affine"] .groupname {min-height:34px; font-size:14px}
+html[data-sidebar="affine"] .disclosure {width:21px}
+html[data-sidebar="affine"] .location .nested {margin:1px 0 3px 17px; padding-left:1px}
+html[data-sidebar="affine"] .subname {min-height:27px; padding-left:5px}
+html[data-sidebar="affine"] .subrows {padding-left:10px}
+html[data-sidebar="affine"] .nav-row {min-height:39px; padding:4px 8px; font-size:14px}
+html[data-sidebar="affine"] .nav-row>svg {display:none}
+html[data-sidebar="affine"] .nav-tool {font-size:11px}
+
+@media (max-width:720px) {
+  html[data-sidebar] .location-head {min-height:41px}
+  html[data-sidebar] :is(.groupname,.nav-row) {min-height:41px}
+  html[data-sidebar] .subname {min-height:35px}
+}
